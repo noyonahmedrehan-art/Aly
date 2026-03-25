@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NAR FASHON</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .product-card {
+      display: inline-block;
+      background: white;
+      width: 220px;
+      margin: 10px;
+      border-radius: 10px;
+      padding: 15px;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px 0;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .product-card p {
+      margin: 5px 0 10px 0;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .product-card button {
+      background: green;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    /* Payment Modal */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 100; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.5); 
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: left;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .payment-option {
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .payment-option img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+<h1>🛒 NAR FASHON</h1>
+
+<!-- Products -->
+<div class="product-card">
+  <img src="https://i.ibb.co/cXpVpsc/argentina.jpg" alt="Argentina Jersey 2026">
+  <h3>Argentina Jersey Collection 2026</h3>
+  <p>Price: 1500৳</p>
+  <button onclick="openModal('Argentina Jersey Collection 2026', 1500)">Buy Now</button>
+</div>
+
+<div class="product-card">
+  <img src="https://i.ibb.co/q3NLjmpv/bangladesh.jpg" alt="Bangladesh Football Jersey">
+  <h3>Bangladesh Football Jersey</h3>
+  <p>Price: 1200৳</p>
+  <button onclick="openModal('Bangladesh Football Jersey', 1200)">Buy Now</button>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="productName"></h3>
+    <p id="productPrice"></p>
+
+    <h4>Pay via:</h4>
+
+    <div class="payment-option">
+      <strong>Bkash:</strong>
+      <p>Number: 01626287169</p>
+      <p>Send the payment and then WhatsApp us.</p>
+      <img src="https://via.placeholder.com/250x150?text=Bkash+QR" alt="Bkash QR">
+    </div>
+
+    <div class="payment-option">
+      <strong>Nagad:</strong>
+      <p>Number: 01626287169</p>
+      <p>Send the payment and then WhatsApp us.</p>
+      <img src="https://via.placeholder.com/250x150?text=Nagad+QR" alt="Nagad QR">
+    </div>
+
+    <div class="payment-option">
+      <strong>Rocket:</strong>
+      <p>Number: 01626287169</p>
+      <p>Send the payment and then WhatsApp us.</p>
+      <img src="https://via.placeholder.com/250x150?text=Rocket+QR" alt="Rocket QR">
+    </div>
+
+    <a id="whatsappLink" href="" target="_blank">
+      <button style="width:100%; margin-top:15px;">Confirm Payment via WhatsApp</button>
+    </a>
+  </div>
+</div>
+
+<script>
+  function openModal(productName, price) {
+    document.getElementById('productName').innerText = productName;
+    document.getElementById('productPrice').innerText = "Price: " + price + "৳";
+    document.getElementById('whatsappLink').href = "https://wa.me/8801626287169?text=I%20have%20paid%20for%20" + encodeURIComponent(productName) + "%20of%20" + price + "৳";
+    document.getElementById('paymentModal').style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById('paymentModal').style.display = "none";
+  }
+
+  // Click outside modal to close
+  window.onclick = function(event) {
+    if (event.target == document.getElementById('paymentModal')) {
+      closeModal();
+    }
+  }
+</script>
+
+</body>
+</html>
